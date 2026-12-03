@@ -18,15 +18,28 @@
     return null;
   }
 
+  function fromUrl() {
+    try {
+      return new URLSearchParams(window.location.search).get('lang');
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function fromStorage() {
+    try {
+      return localStorage.getItem('lang');
+    } catch (e) {
+      return null; /* storage blocked */
+    }
+  }
+
+  /* ?lang=, then the saved choice, then the browser language, then Kazakh. */
   function detect() {
-    try {
-      var param = new URLSearchParams(window.location.search).get('lang');
-      if (isLang(param)) return param;
-    } catch (e) { /* ignore */ }
-    try {
-      var saved = localStorage.getItem('lang');
-      if (isLang(saved)) return saved;
-    } catch (e) { /* storage blocked */ }
+    var param = fromUrl();
+    if (isLang(param)) return param;
+    var saved = fromStorage();
+    if (isLang(saved)) return saved;
     return fromBrowser() || 'kk';
   }
 
@@ -45,13 +58,15 @@
     return list;
   }
 
-  /* Translate one element or the whole document. */
-  function apply(root) {
-    root = root || document;
+  function translateTexts(root) {
     collect(root, '[data-i18n]').forEach(function (el) {
       var value = t(el.getAttribute('data-i18n'));
       if (value !== null) el.textContent = value;
     });
+  }
+
+  /* data-i18n-attr="aria-label:key;content:key2" */
+  function translateAttributes(root) {
     collect(root, '[data-i18n-attr]').forEach(function (el) {
       el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
         var cut = pair.indexOf(':');
@@ -60,6 +75,13 @@
         if (value !== null) el.setAttribute(pair.slice(0, cut).trim(), value);
       });
     });
+  }
+
+  /* Translate one element or the whole document. */
+  function apply(root) {
+    root = root || document;
+    translateTexts(root);
+    translateAttributes(root);
   }
 
   function save(lang) {
@@ -93,23 +115,21 @@
     document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: lang } }));
   }
 
-  window.I18N = {
-    t: t,
-    apply: apply,
-    setLanguage: function (lang) {
-      dropLangParam();
-      setLanguage(lang);
-    },
-    current: function () {
-      return current;
-    }
-  };
+  /* A click on a language button: the choice now beats any ?lang= in the address. */
+  function chooseLanguage(lang) {
+    dropLangParam();
+    setLanguage(lang);
+  }
 
-  Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (button) {
-    button.addEventListener('click', function () {
-      window.I18N.setLanguage(button.getAttribute('data-lang'));
+  function bindButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (button) {
+      button.addEventListener('click', function () {
+        chooseLanguage(button.getAttribute('data-lang'));
+      });
     });
-  });
+  }
 
+  window.I18N = { t: t, apply: apply };
+  bindButtons();
   setLanguage(detect());
 })();
