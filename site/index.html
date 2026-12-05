@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css?v=2">
+  <script src="/js/theme.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -48,21 +48,17 @@
   <main id="main" tabindex="-1">
     <div class="container">
       <section class="hero">
-        <div class="monogram monogram-lg" aria-hidden="true">YK</div>
-        <div>
-          <p class="eyebrow" data-i18n="home.greeting">Hi, I&#x27;m Yerassyl</p>
-          <h1 data-i18n="site.name">Yerassyl Kadyrzhan</h1>
-          <p class="lead" data-i18n="home.tagline">3rd-year Information Systems student at KBTU</p>
-          <div class="hero-actions">
-            <a class="btn btn-filled" href="/projects.html" data-i18n="home.ctaProjects">View projects</a>
-            <a class="btn btn-outlined" href="/contact.html" data-i18n="home.ctaContact">Contact me</a>
-            <a class="btn btn-outlined" href="/education.html" data-i18n="nav.education">Education</a>
-          </div>
+        <h1 data-i18n="site.name">Yerassyl Kadyrzhan</h1>
+        <p class="lead" data-i18n="home.tagline">3rd-year Information Systems student at KBTU</p>
+        <div class="btn-row">
+          <a class="btn btn-filled" href="/projects.html" data-i18n="home.ctaProjects">View projects</a>
+          <a class="btn btn-outlined" href="/contact.html" data-i18n="home.ctaContact">Contact me</a>
+          <a class="btn btn-outlined" href="/education.html" data-i18n="nav.education">Education</a>
         </div>
       </section>
       <section aria-labelledby="about-title">
         <h2 id="about-title" data-i18n="home.aboutTitle">About me</h2>
-        <div class="card"><p data-i18n="home.about">I study Information Systems at the School of Information Technology and Engineering of Kazakh-British Technical University in Almaty. In my free time I build personal software projects. The main one is GitDB, a small database engine written in Go. I also like drawing.</p></div>
+        <p class="prose" data-i18n="home.about">I study Information Systems at the School of Information Technology and Engineering of Kazakh-British Technical University in Almaty. In my free time I build personal software projects. The main one is GitDB, a small database engine written in Go. I also like drawing.</p>
       </section>
       <section aria-labelledby="beyond-title">
         <h2 id="beyond-title" data-i18n="home.beyondTitle">Beyond study</h2>
@@ -84,8 +80,8 @@
       <p data-i18n="footer.copy">© 2026 Yerassyl Kadyrzhan</p>
     </div>
   </footer>
-  <script src="/js/translations.js"></script>
-  <script src="/js/i18n.js"></script>
-  <script src="/js/main.js"></script>
+  <script src="/js/translations.js?v=2"></script>
+  <script src="/js/i18n.js?v=2"></script>
+  <script src="/js/main.js?v=2"></script>
 </body>
 </html>

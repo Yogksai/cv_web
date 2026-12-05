@@ -30,7 +30,7 @@
         button.focus();
       }
     });
-    window.matchMedia('(min-width: 641px)').addEventListener('change', function (event) {
+    window.matchMedia('(min-width: 900px)').addEventListener('change', function (event) {
       if (event.matches) setOpen(false);
     });
   }
