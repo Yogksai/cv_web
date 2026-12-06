@@ -1,0 +1,32 @@
+Software Engineering - TSIS #01 - Kadyrzhan Yerassyl
+cv_web: personal CV website in Kazakh, Russian and English
+
+Public HTTPS URL: https://cvfortsis.site.je
+Repository:       https://github.com/Yogksai/cv_web
+Final commit:     db4f5890c4b370b14aab4b50e4e7ab1938712a83
+Tag:              v1.0
+Launch date:      6 December 2026
+Vibe-coding tool: Claude Code (model claude-sonnet-5-5)
+
+Test credentials: none. The site has no login.
+
+Known limitations:
+1. Caching: InfinityFree sends every HTML file with Cache-Control: max-age=2592000 (30 days).
+   CSS and JS links carry a ?v=N version query, but a returning visitor can still see an old
+   cached page until the cache expires or a hard refresh is done.
+2. Security headers: the Content-Security-Policy (with frame-ancestors 'none') and nosniff come
+   from .htaccess. They were missing in live responses at about 19:03 on 6 December 2026 and were
+   present at 20:00. If the host stops delivering them, a meta-tag CSP is the only fallback, and
+   frame-ancestors (clickjacking protection) cannot work in a meta tag. No HSTS on purpose: the
+   certificate of the free subdomain is managed by InfinityFree.
+3. Anti-bot page: InfinityFree answers the first request with a JavaScript check (aes.js, redirect
+   to ?i=1). curl and similar tools get an empty reply; real browsers pass.
+4. Performance: Lighthouse mobile Performance is 80-81 (target 85), mainly because of the anti-bot
+   redirect and the render-blocking Google Fonts stylesheet. Accessibility is 100.
+5. Contact form: it opens the visitor's own mail app through a mailto: link; there is no server-side
+   sending. On a computer without a configured mail account the system first asks to set one up.
+   A very long Cyrillic message can be cut by some mail clients; the plain email address is always
+   shown on the page.
+6. Without JavaScript the site is shown in English only, and the language and theme controls are
+   hidden.
+7. The letter "һ" does not occur in the Kazakh texts, so its rendering was not checked on the site.
