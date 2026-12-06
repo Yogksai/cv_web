@@ -28,10 +28,13 @@ npx --yes html-validate site/*.html
 ```
 
 ## Deploy (InfinityFree)
-Upload the **contents** of `site/`, including `.htaccess`, into `htdocs` with the File Manager. Then enable the free SSL certificate for the subdomain.
+Upload the **contents** of `site/`, including `.htaccess`, into `htdocs` with the File Manager. Free subdomains are covered by InfinityFree's own certificate, so there is nothing to enable: open the https address to check.
 
 ## Privacy
 No cookies, no analytics. localStorage keeps only the language and theme choice.
+
+## Known limitations
+- The contact form builds a `mailto:` link. A very long message (a 2000-character Cyrillic text becomes about 12,000 characters after encoding) can be cut or rejected by some mail clients. The page then shows the plain email address, so the visitor can still write by hand.
 
 ## AI usage
 Built with Claude Code. Every AI output was reviewed and tested by the author.
