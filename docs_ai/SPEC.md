@@ -139,7 +139,6 @@ flowchart LR
 +-------------------------------------------------------------------------+
 | [YK] Yerassyl Kadyrzhan   Home Education Projects Contact  ҚАЗ|РУС|ENG ☾ |
 +-------------------------------------------------------------------------+
-|  Hi, I'm Yerassyl                                     ( YK )            |
 |  YERASSYL KADYRZHAN                                                     |
 |  3rd-year Information Systems student at KBTU                           |
 |  [ View projects ]  ( Contact me )                                      |
@@ -155,8 +154,6 @@ flowchart LR
 +----------------------------+
 | [YK]  ҚАЗ|РУС|ENG  ☾  [≡]  |
 +----------------------------+
-|          ( YK )            |
-| Hi, I'm Yerassyl           |
 | YERASSYL KADYRZHAN         |
 | 3rd-year IS student, KBTU  |
 | [   View projects   ]      |

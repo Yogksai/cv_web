@@ -39,7 +39,6 @@ Not translated: the language buttons `ҚАЗ` (aria-label "Қазақша"), `Р
 ## Home (index.html)
 | Key | EN | RU | KK |
 |---|---|---|---|
-| home.greeting | Hi, I'm Yerassyl | Привет, я Ерасыл | Сәлем, мен Ерасылмын |
 | home.tagline | 3rd-year Information Systems student at KBTU | Студент 3 курса КБТУ, программа «Информационные системы» | ҚБТУ-дағы «Ақпараттық жүйелер» бағдарламасының 3-курс студенті |
 | home.ctaProjects | View projects | Смотреть проекты | Жобаларды көру |
 | home.ctaContact | Contact me | Написать мне | Маған жазу |
