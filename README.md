@@ -2,7 +2,7 @@
 
 The personal CV website of **Yerassyl Kadyrzhan**, a 3rd-year Information Systems student at KBTU, in Kazakh, Russian and English.
 
-Live URL: not deployed yet
+Live URL: https://cvfortsis.site.je
 
 ## Features
 - Pages: Home, Education, Projects, Contact, 404
